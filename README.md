@@ -1,27 +1,44 @@
 # Jenkins Shared Library
-- Shared libraries in Jenkins Pipelines are reusable pieces of code that can be organized into functions and classes.
-- These libraries allow you to encapsulate common logic, making it easier to maintain and share across multiple pipelines and projects.
-- Shared library must be inside the **vars** directory in your github repository
-- Shared library uses **groovy** syntax and file name ends with **.groovy** extension. 
 
-#
-## How to create and use shared library in Jenkins.
+Reusable Jenkins Shared Library written in Groovy (`vars/`) for standardizing DevSecOps CI/CD pipelines across projects—covering source checkout, SonarQube code quality checks, OWASP dependency scanning, Trivy vulnerability scanning, and Docker image build/push/compose workflows.
 
-### How to create Shared library
-- Login to your Jenkins dashboard. <a href="">Jenkins Installation</a>
-- Go to **Manage Jenkins** --> **System** and search for **Global Trusted Pipeline Libraries**.
-<img src="https://github.com/DevMadhup/Jenkins_SharedLib/blob/main/assests/Sharedlib-config-1.png" />
+## Included Pipeline Modules (`vars/`)
 
-  **Name:** Shared <br>
-  **Default version:** \<branch name><br>
-  **Project repository:** https://github.com/DevMadhup/Jenkins_SharedLib.git <br>
-****
-<img src="https://github.com/DevMadhup/Jenkins_SharedLib/blob/main/assests/Sharedlib-config-2.png" />
+| Module | Purpose |
+| --- | --- |
+| `code_checkout.groovy` | Checks out source code from Git repositories |
+| `sonarqube_analysis.groovy` | Runs SonarQube static code analysis |
+| `sonarqube_code_quality.groovy` | Enforces SonarQube Quality Gate checks |
+| `owasp_dependency.groovy` | Runs OWASP Dependency-Check vulnerability scanning |
+| `trivy_scan.groovy` | Scans filesystem/container images with Trivy |
+| `docker_build.groovy` | Builds Docker images for the pipeline |
+| `docker_push.groovy` | Pushes built images to a container registry |
+| `docker_compose.groovy` | Deploys/runs services using Docker Compose |
+| `docker_cleanup.groovy` | Cleans up unused Docker images and containers |
 
-#
-### How to use it in Jenkins pipeline
-- Go to your declarative pipeline
-- Add **@Library('Shared') _** at the very first line of your jenkins pipeline.
-<img src="https://github.com/DevMadhup/Jenkins_SharedLib/blob/main/assests/shared-lib-in-pipeline.png" />
+---
 
-**Note:** @Library() _ is the syntax to use shared library.
+## How to Configure in Jenkins
+
+1. Open your Jenkins dashboard and navigate to **Manage Jenkins → System**.
+2. Scroll to **Global Trusted Pipeline Libraries** and add a new library:
+
+<img src="https://github.com/tagging-danger/jenkins-shared-lib/blob/main/assests/Sharedlib-config-1.png" alt="Jenkins Global Trusted Pipeline Libraries configuration" />
+
+- **Name:** `Shared`
+- **Default version:** `main`
+- **Project repository:** `https://github.com/tagging-danger/jenkins-shared-lib.git`
+
+<img src="https://github.com/tagging-danger/jenkins-shared-lib/blob/main/assests/Sharedlib-config-2.png" alt="Jenkins Shared Library repository setup" />
+
+---
+
+## How to Use in a Declarative Pipeline
+
+Import the shared library at the top of your `Jenkinsfile`:
+
+```groovy
+@Library('Shared') _
+```
+
+<img src="https://github.com/tagging-danger/jenkins-shared-lib/blob/main/assests/shared-lib-in-pipeline.png" alt="Using Shared Library in Jenkinsfile" />
